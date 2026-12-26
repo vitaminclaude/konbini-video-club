@@ -6,7 +6,7 @@ moment in the episode where the guest talks about it.
 
 **Open it:** https://vitaminclaude.github.io/konbini-video-club/ · **En français :** https://vitaminclaude.github.io/konbini-video-club/fr/
 
-- 189 episodes, 5,191 film mentions, 2,881 films
+- 189 episodes, 5,191 film mentions, 2,880 films
 - Built from YouTube's own captions (often auto-generated), read and summarised in English.
   Some titles were identified from what the guest describes, so a few may be wrong.
 - Comments are short English paraphrases, not transcripts; the French version translates them.
