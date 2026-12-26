@@ -10,7 +10,7 @@ moment in the episode where the guest talks about it.
 - Built from YouTube's own captions (often auto-generated), read and summarised in English.
   Some titles were identified from what the guest describes, so a few may be wrong.
 - Comments are short English paraphrases, not transcripts; the French version translates them.
-- Posters come from [TMDB](https://www.themoviedb.org/). This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
+- Posters and director photos come from [TMDB](https://www.themoviedb.org/). This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
 - Episode pictures come from YouTube, French film titles from Wikidata.
 
 Unofficial fan site, not affiliated with Konbini. All videos belong to their owners; links point to the original episodes on YouTube.
