@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tous les films cités par les invités du Vidéo Club de Konbini, et le moment exact où ils en parlent.">
-<title>Konbini Vidéo Club Shelf</title>
+<title>Konbini Video Club</title>
 <meta name="claude:search" content="A searchable shelf of every film, series and documentary named by guests of Konbini's Vidéo Club on YouTube. Browse films, directors, guests and genres, filter by sentiment or year, read what each guest said, and open the episode at that moment. Video-shop look: film titles as tape spines, with posters and episode pictures where outside images are allowed. In English, with a French version.">
 <link rel="alternate" hreflang="en" href="https://vitaminclaude.github.io/konbini-video-club/">
 <link rel="alternate" hreflang="fr" href="https://vitaminclaude.github.io/konbini-video-club/fr/">
@@ -70,7 +70,8 @@ a { color: inherit; }
 .menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 4px; font-family: var(--f-display); font-weight: 800; font-size: 1.55rem; line-height: 1; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; }
 .menu a:hover { background: var(--chip); }
 .menu a.on { background: var(--accent); color: var(--accent-ink); }
-@media (max-width: 900px) { .menu a { font-size: 1.3rem; padding: 0 9px; } .menu { margin-right: -9px; } .logo { font-size: 1.7rem; } }
+@media (max-width: 1060px) { .menu a { font-size: 1.3rem; padding: 0 9px; } .menu { margin-right: -9px; } .logo { font-size: 1.7rem; } }
+@media (max-width: 860px) { .topbar .wrap { gap: 14px; } .menu a { font-size: 1.12rem; padding: 0 7px; } .menu { margin-right: -7px; } .logo { font-size: 1.45rem; } }
 @media (max-width: 760px) {   /* logo scrolls away, menu row stays */
   .topbar { top: calc(env(safe-area-inset-top, 0px) - 46px); }
   .topbar .wrap { flex-direction: column; align-items: stretch; gap: 0; min-height: 0; }
@@ -168,9 +169,10 @@ main:focus { outline: none; }
 .home .sub { margin: -6px 0 16px; color: var(--muted); max-width: 65ch; }
 .home .n, .home .yr { color: var(--muted); font-variant-numeric: tabular-nums; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
-.intro h1 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: .92; text-transform: uppercase; text-wrap: balance; }
+.intro h1 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.04; text-transform: uppercase; text-wrap: balance; }
 .intro p { margin: 16px 0 20px; font-size: 1.15rem; max-width: 52ch; }
 .search.big { max-width: 560px; } .search.big input { min-height: 54px; font-size: 18px; }
+.intro .source { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: -8px 0 20px; font-size: 14px; color: var(--muted); }
 .intro .jump { margin-top: 12px; min-height: 32px; }
 .pick h2 { font-size: 1.5rem; margin-bottom: 10px; }
 .shead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
@@ -325,7 +327,7 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="logo" href="#home">Vidéo Club <span>Shelf</span></a>
+    <a class="logo" href="#home">Konbini <span>Video Club</span></a>
     <nav class="menu" aria-label="Menu principal">
       <a data-view="home" href="#home">Accueil</a>
       <a data-view="guests" href="#guests">Invités</a>
@@ -408,6 +410,7 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fold = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const mmss = t => `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+  const PLAYLIST = 'https://www.youtube.com/playlist?list=PL6yqY0TQJgwcSGYD6a2P4YgpHIp-HCzZn';
   const ytLink = (vid, t) => `https://www.youtube.com/watch?v=${vid}${t === undefined ? '' : `&t=${t}s`}`;
   const plural = (n, one, many) => `${num(n)} ${n < 2 ? one : many || one + 's'}`;
   const dateOf = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => d ? new Intl.DateTimeFormat('fr-FR', { ...opts, timeZone: 'UTC' }).format(new Date(d)) : '';
@@ -851,6 +854,7 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
         <div>
           <h1>Les films dont parlent les invités du Vidéo Club de Konbini</h1>
           <p>${persons.size} invités, ${videos.length} épisodes, ${num(films.length)} films. Voyez ce que chacun adore, et allez droit au moment où il en parle.</p>
+          <p class="source"><a class="lk" href="${PLAYLIST}" target="_blank" rel="noopener">Voir toute la playlist sur YouTube</a><span>Site de fan non officiel</span></p>
           <div class="search big"><svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label for="hq" class="sr">Chercher un invité, un film, un cinéaste ou un genre</label><input id="hq" type="search" placeholder="Un invité, un film, un cinéaste" autocomplete="off"></div>
           <div class="jump" id="hsug" aria-live="polite"></div>
@@ -896,7 +900,7 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
         <div><h2>Les genres les plus et les moins aimés</h2><p class="sub">Part des commentaires où l’invité adore le film</p>
           ${[gs.slice(0, 4), gs.slice(-4)].map(l => bars(l.map(x => ({ name: a('genre', x.name), label: Math.round(share(x) * 100) + ' %', value: share(x) })), 1)).join('<hr>')}</div></section>
 
-      <section class="about"><h2>À propos des données</h2><p>Mis à jour le ${dateOf(D.U, { day: 'numeric', month: 'long', year: 'numeric' })}. Tout vient des sous-titres YouTube de la playlist « Vidéo Club » de Konbini, lus puis résumés : les commentaires sont des résumés traduits de l’anglais, pas des citations. Les sous-titres sont souvent automatiques et approximatifs, et certains titres ont été reconnus d’après la description de l’invité. Quand il y a plusieurs invités et que rien n’indique qui parle, le film est attribué au groupe. ${missing} épisodes n’avaient pas de sous-titres utilisables et ne comptent aucun film. Ce site n’est pas affilié à Konbini.</p>
+      <section class="about"><h2>À propos des données</h2><p>Mis à jour le ${dateOf(D.U, { day: 'numeric', month: 'long', year: 'numeric' })}. Tout vient des sous-titres YouTube de la <a class="lk" href="${PLAYLIST}" target="_blank" rel="noopener">playlist « Vidéo Club » de Konbini</a>, lus puis résumés : les commentaires sont des résumés traduits de l’anglais, pas des citations. Les sous-titres sont souvent automatiques et approximatifs, et certains titres ont été reconnus d’après la description de l’invité. Quand il y a plusieurs invités et que rien n’indique qui parle, le film est attribué au groupe. ${missing} épisodes n’avaient pas de sous-titres utilisables et ne comptent aucun film. Ce site n’est pas affilié à Konbini.</p>
         <p class="tmdb"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" loading="lazy"><span>Affiches : <a class="lk" href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. Images des épisodes : YouTube. Titres français : Wikidata.</span></p></section>`;
     drawPick();
     let t; $('hq').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { $('hsug').innerHTML = suggestions(e.target.value.trim(), true); }, 120); });
@@ -939,7 +943,7 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
       t.href = v === 'home' ? '#home' : toHash({ ...freshPlace(v), ...filtersOf(S) });
     });
     $('lang').href = '../' + toHash(S);
-    document.title = (home ? '' : `${labelOf(S)} · `) + 'Konbini Vidéo Club Shelf';
+    document.title = (home ? '' : `${labelOf(S)} · `) + 'Konbini Video Club';
     if (home) { if (!$('homepage').innerHTML) buildHome(); return; }
     const { ms, agg } = last = compute(S), filters = filterList(S);
     $('crumbs').innerHTML = (entry.back ? `<button type="button" class="backbtn" id="back">${arrow}${entry.L === LANG ? esc(entry.back) : 'Retour'}</button>` : '')
