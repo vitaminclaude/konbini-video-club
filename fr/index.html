@@ -102,8 +102,10 @@ main:focus { outline: none; }
 /* Where you are, and the way back */
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; color: var(--muted); }
 .crumbs:not(:empty) { margin-bottom: 14px; }
-.backbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 14px 4px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); cursor: pointer; font-weight: 700; text-align: left; }
-.backbtn:hover { border-color: var(--ink); }
+.backbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 14px 4px 10px; border: 2px solid var(--accent); border-radius: 4px; background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--ink); cursor: pointer; font-weight: 700; text-align: left; }
+.backbtn:hover { background: var(--accent); color: var(--accent-ink); }
+.backbtn:not(:hover) svg { color: var(--accent); }
+.crumbs a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .backbtn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; }
 .hero { margin-bottom: 20px; }
 .hero h1 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: .95; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
