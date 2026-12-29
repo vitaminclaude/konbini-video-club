@@ -180,7 +180,6 @@ main:focus { outline: none; }
 .intro .source { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: -8px 0 20px; font-size: 14px; color: var(--muted); }
 .intro .jump { margin-top: 12px; min-height: 32px; }
 .pick h2 { font-size: 1.5rem; margin-bottom: 10px; }
-.shead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px 64px; }
 .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .split h2 ~ h2 { margin-top: 36px; }
@@ -229,6 +228,29 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
 .lesson p { margin: 0 0 6px; }
 .lesson footer { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
 .lesson footer .shot { width: 74px; flex: none; border-radius: 4px; } .lesson footer > div { flex: 1; min-width: 0; line-height: 1.35; } .lesson footer b { display: block; } .lesson footer .watch { align-self: center; }
+/* Five ways in, each showing what is behind it. Two pictures 16:9 on top of each other make the 8:9 window. */
+.doors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.door { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; text-decoration: none; }
+.door .art { display: grid; gap: 3px; aspect-ratio: 8 / 9; overflow: hidden; background: var(--card); }
+.door .art > * { min-width: 0; min-height: 0; border-radius: 0; aspect-ratio: auto; }
+.door .art.films { grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); } .door .art.faces { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+.door .art.stills { grid-template-rows: repeat(2, minmax(0, 1fr)); } .door .faces img { object-position: 50% 20%; }
+.door .strip { display: none; align-items: center; padding: 0 14px; font: 800 1.45rem/1 var(--f-display); text-transform: uppercase; background: color-mix(in srgb, var(--ink) var(--tint), var(--card)); }
+.door .strip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.door .art.shelf, .no-posters .door .art.films, .no-posters .door .art.faces, .no-shots .door .art.stills { grid-template: repeat(6, minmax(0, 1fr)) / minmax(0, 1fr); }
+.door .shelf .strip, .no-posters .door .films .strip, .no-posters .door .faces .strip, .no-shots .door .stills .strip { display: flex; }
+.door .art.said { align-content: space-evenly; gap: 0; padding: 12px 16px; background: var(--chip); }
+.door .said p { margin: 0; font-size: 14.5px; line-height: 1.35; } .door .said .sent { display: flex; align-items: baseline; margin-bottom: 2px; font-size: 13px; line-height: 1.25; } .door .said .dot { flex: none; }
+.door .tag { flex: 1; padding: 14px 16px 16px; border-top: 3px solid var(--ink); }
+.door b { display: block; font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1; text-transform: uppercase; }
+.door .tag span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.door:hover, .door:focus-visible { border-color: var(--accent); } .door:hover .tag, .door:focus-visible .tag { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .door:hover .tag span, .door:focus-visible .tag span { color: inherit; }
+@media (max-width: 1180px) { .doors { grid-template-columns: repeat(6, minmax(0, 1fr)); } .door { grid-column: span 2; } .door:nth-child(-n+2) { grid-column: span 3; } .door:nth-child(-n+2) .art { aspect-ratio: 16 / 9; }
+  .door .art.stills { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .door .stills .shot + .shot { display: none; } .door .art.films { grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); } .door .art.films .ph:nth-of-type(n+4) { display: none; } }
+@media (max-width: 680px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .door, .door:nth-child(2) { grid-column: auto; } .door:first-child { grid-column: 1 / -1; }
+  .door:first-child .art { aspect-ratio: 32 / 9; } .door .art.stills { grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); } html:not(.no-shots) .door .stills .shot + .shot { display: block; } .no-shots .door:first-child .art { aspect-ratio: 16 / 9; } .door:nth-child(2) .art { aspect-ratio: 8 / 9; } .door .art.films { grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); } .door .art.films .ph:nth-of-type(n+4) { display: block; }
+  .door .tag { padding: 10px 12px 12px; } .door b { font-size: clamp(1.1rem, 6vw, 1.9rem); } .door .strip { font-size: 1.15rem; padding: 0 12px; } .door .art.said { padding: 8px 12px; } .door .said p { font-size: 13px; line-height: 1.3; } .door .said p:last-child { display: none; } }
+@media (max-width: 460px) { .door .said p + p { display: none; } .door .said p { font-size: 16px; } }
 .tmdb { display: flex; align-items: center; gap: 12px; margin-top: 14px !important; } .tmdb img { width: 92px; height: auto; flex: none; }
 .about { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); } .about h2 { font-size: 1.4rem; color: var(--ink); } .about p { margin: 0; max-width: 85ch; font-size: 14px; }
 @media (max-width: 860px) { .home { padding-top: 24px; } .home > section { margin-top: 48px; } .intro, .split, .split.even { grid-template-columns: minmax(0, 1fr); } .decades .n { display: none; } .decades .yr { font-size: 10px; } .decades a:nth-child(even) .yr { visibility: hidden; } .home h2 { font-size: 1.75rem; } }
@@ -288,7 +310,6 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
 
 /* Guests */
 .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
-.ggrid.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 960px) { .ggrid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 560px) { .ggrid.six { grid-template-columns: minmax(0, 1fr); } }
 .gcard { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; text-decoration: none; }
 .gcard > div { padding: 12px 14px 14px; display: grid; gap: 6px; align-content: start; }
 @media (max-width: 560px) { .gcard { display: grid; grid-template-columns: 40% minmax(0, 1fr); } .gcard .shot { align-self: start; margin: 14px 0 14px 14px; border-radius: 4px; } .no-shots .gcard { grid-template-columns: minmax(0, 1fr); } }
@@ -442,7 +463,6 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
     key: fold([title, en, dir].join(' ')) }));
   const videos = D.V.map(([id, title, guests, status, n, date], i) => ({ i, id, title, guests, status, n, date }));
   [...videos].sort((x, y) => x.date.localeCompare(y.date) || x.i - y.i).forEach((v, o) => { v.o = o; });   // o: place in order of publication
-  const lastDate = videos.reduce((d, v) => v.date > d ? v.date : d, '');
   const mentions = D.M.map(([f, g, v, s, c, own, t], i) => ({ i, f, g, v, s, c, own, t, key: fold(D.G[g] + ' ' + c) }));
   const guestVideos = D.G.map(() => new Set());
   mentions.forEach(m => guestVideos[m.g].add(m.v));
@@ -838,8 +858,7 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
     const { ms, agg } = compute(freshPlace('films')), all = [...agg.values()], byGuests = (x, y) => y.guests.size - x.guests.size || y.loves.size - x.loves.size;
     pickPool = all.filter(x => x.f.poster && x.ms.some(m => m.s === 0 && !m.own));
     const persons = peopleOf(ms), known = [...persons.values()].filter(x => !isCast(x.name));
-    const latest = [...known].sort((x, y) => latestOf(y) - latestOf(x) || y.films.size - x.films.size).slice(0, 6);
-    const month = lastDate.slice(0, 7), thisMonth = videos.filter(v => v.date.startsWith(month)).length;
+    const latest = [...known].sort((x, y) => latestOf(y) - latestOf(x) || y.films.size - x.films.size).slice(0, 6), newest = latest[0].name;
     // What each year of episodes talked about most, leaving out clip compilations and guests' own films
     const years = epYears.map(y => {
       const own = new Set(videos.filter(v => v.date.startsWith(y) && !isCompilation(v.i)).map(v => v.i)), f = new Map(), d = new Map();
@@ -872,6 +891,12 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
     const lovers = known.filter(x => x.films.size > 14).map(x => ({ ...x, s: x.loved.size / x.films.size })).sort((x, y) => y.s - x.s).slice(0, 5);
     const no = new Map(); ms.forEach(m => { if (m.s === 3) guestPeople[m.g].forEach(p => no.set(p, (no.get(p) || new Set()).add(m.f))); });
     const critics = [...no].filter(([p]) => !isCast(p)).sort((x, y) => y[1].size - x[1].size || persons.get(x[0]).films.size - persons.get(y[0]).films.size).slice(0, 5);
+    // The five ways in: pictures, or names where outside pictures are blocked
+    const strips = names => names.slice(0, 6).map((n, i) => `<span class="strip" style="--tint:${22 - i * 3}%"><span>${esc(n)}</span></span>`).join('');
+    const door = (view, art, inside, line) => `<a class="door" href="#${view}"><span class="art ${art}" aria-hidden="true">${inside}</span><span class="tag"><b>${NAMES[view]}</b><span>${line}</span></span></a>`;
+    const said = [];                             // one short comment per feeling, about well-known films
+    [0, 2, 3].forEach(s => { const m = ms.filter(m => m.s === s && !m.own && m.c.length > 35 && m.c.length < 75 && !said.some(x => x.f === m.f || x.g === m.g)).sort((x, y) => agg.get(y.f).guests.size - agg.get(x.f).guests.size)[0]; if (m) said.push(m); });
+    const shelves = [...genresOf(agg).values()].sort((x, y) => y.films.length - x.films.length);
     const missing = videos.filter(v => v.status.startsWith('no_transcript')).length;
 
     $('homepage').innerHTML = `
@@ -887,9 +912,14 @@ blockquote p { margin: 6px 0 10px; } blockquote footer { display: flex; flex-wra
         <div class="pick"><h2>La location du soir</h2><div id="pick"></div></div>
       </section>
 
-      <section><div class="shead"><h2>Derniers invités</h2><a class="lk" href="#guests">Les ${persons.size} invités</a></div>
-        ${month ? `<p class="sub">${plural(thisMonth, 'nouvel épisode', 'nouveaux épisodes')} en ${dateOf(lastDate, { month: 'long', year: 'numeric' })}</p>` : ''}
-        <div class="ggrid six">${latest.map(guestCard).join('')}</div></section>
+      <section><h2>Par où commencer ?</h2>
+        <div class="doors">
+          ${door('guests', 'stills', latest.slice(0, 2).map(x => shot(mainEpisode(x.name), true)).join('') + strips(latest.map(x => whom(x.name))), `Ce que chacun des ${persons.size} adore. Dernière visite : ${esc(newest)}`)}
+          ${door('films', 'films', top.slice(0, 6).map(x => poster(x.f)).join('') + strips(top.map(x => x.f.title)), `${num(films.length)} titres, des grands classiques à la trouvaille d’un seul invité`)}
+          ${door('directors', 'faces', dirs.slice(0, 4).map(x => face(x.name)).join('') + strips(dirs.map(x => x.name)), `${num(dirs.length)} cinéastes, et ce que les invités disent de leurs films`)}
+          ${door('genres', 'shelf', strips(shelves.map(x => tr(x.name))), 'Suivez votre humeur, du fou rire à la nuit blanche')}
+          ${door('comments', 'said', said.map(m => `<p><span class="sent"><span class="dot" style="background:var(${SVAR[m.s]})"></span><span>${esc(whom(D.G[m.g]))} sur ${esc(films[m.f].title)}</span></span>${esc(m.c)}</p>`).join(''), `${num(ms.length)} avis, chacun relié au moment de l’épisode`)}
+        </div></section>
 
       <section><h2>Que peut-on apprendre des plus grands ?</h2>
         <p class="sub">${D.L.lessons.length} leçons partagées par les invités entre les rayons. Les mots sont les nôtres : appuyez sur Voir pour entendre les leurs.</p>
